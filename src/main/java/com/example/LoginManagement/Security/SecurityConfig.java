@@ -13,6 +13,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
+                .cors(cors -> {})
                 .csrf(csrf -> csrf.disable()) // Disable CSRF for Postman/testing
                 .authorizeHttpRequests(auth -> auth
                         .anyRequest().permitAll() // ✅ Allow ALL URLs without authentication
